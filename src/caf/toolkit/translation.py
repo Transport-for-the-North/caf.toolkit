@@ -874,17 +874,7 @@ def pandas_vector_zone_translation(
     )
 
     if check_totals:
-        vector_total = vector.sum() if isinstance(vector, pd.Series) else vector.sum().sum()
-        translated_total = (
-            translated.sum() if isinstance(translated, pd.Series) else translated.sum().sum()
-        )
-        overall_diff = translated_total - vector_total
-        if not math_utils.is_almost_equal(translated_total, vector_total):
-            warnings.warn(
-                "Some values seem to have been dropped. The difference "
-                f"total is {overall_diff} (translated - original).",
-                stacklevel=2,
-            )
+        _check_totals(translated, vector)
 
     # Sometimes we need to remove the index name to make sure the same style of
     # dataframe is returned as that which came in
@@ -896,6 +886,23 @@ def pandas_vector_zone_translation(
         translated.name = vector.name
 
     return translated
+
+
+def _check_totals(
+    translated: pd.DataFrame | pd.Series, vector: pd.DataFrame | pd.Series
+) -> None:
+    """Warn if totals aren't "almost" equal."""
+    vector_total = vector.sum() if isinstance(vector, pd.Series) else vector.sum().sum()
+    translated_total = (
+        translated.sum() if isinstance(translated, pd.Series) else translated.sum().sum()
+    )
+    overall_diff = translated_total - vector_total
+    if not math_utils.is_almost_equal(translated_total, vector_total):
+        warnings.warn(
+            "Some values seem to have been dropped. The difference "
+            f"total is {overall_diff} (translated - original).",
+            stacklevel=2,
+        )
 
 
 def _vector_missing_warning(vector: pd.DataFrame | pd.Series, missing_rows: list) -> None:
