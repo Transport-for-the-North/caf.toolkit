@@ -874,8 +874,12 @@ def pandas_vector_zone_translation(
     )
 
     if check_totals:
-        overall_diff = translated.sum().sum() - vector.sum().sum()
-        if not math_utils.is_almost_equal(translated.sum().sum(), vector.sum().sum()):
+        vector_total = vector.sum() if isinstance(vector, pd.Series) else vector.sum().sum()
+        translated_total = (
+            translated.sum() if isinstance(translated, pd.Series) else translated.sum().sum()
+        )
+        overall_diff = translated_total - vector_total
+        if not math_utils.is_almost_equal(translated_total, vector_total):
             warnings.warn(
                 "Some values seem to have been dropped. The difference "
                 f"total is {overall_diff} (translated - original).",

@@ -670,7 +670,8 @@ class LogHelper:
             self._stack.__exit__(exc_type, exc, exc_tb)
 
         if self._original_warning_format is not None:
-            warnings.formatwarning = self._original_warning_format
+            # MyPy false positive _FormatWarningFunc is correct type annotation
+            warnings.formatwarning = self._original_warning_format  # type: ignore[assignment]
 
         self.cleanup_handlers()
         logging.shutdown()
