@@ -522,6 +522,9 @@ def long_product_infill(  # noqa: C901, PLR0912
             diff = data.iloc[:, 0].sum() - filled.iloc[:, 0].sum()
 
         else:
+            # If data is a dataframe then select would be a list
+            # of column names so filled would be a dataframe
+            assert isinstance(filled, pd.DataFrame)  # noqa: S101
             diff = data.sum().sum() - filled.sum().sum()
 
         if diff != 0:

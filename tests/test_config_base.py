@@ -2,7 +2,7 @@
 
 # Built-Ins
 import dataclasses
-import datetime
+import datetime as dt
 import pathlib
 import sys
 from pathlib import Path
@@ -43,7 +43,7 @@ class ConfigTestClass(BaseConfig):
     list: list[str]
     set: set[int]
     tuple: tuple[Path, Path]
-    date_time: datetime.datetime
+    date_time: dt.datetime
     sub: SubClassTest | None = None
     default: bool = True
     option: int | None = None
@@ -76,7 +76,7 @@ def fixture_basic(path: Path) -> ConfigTestClass:
     conf_list = ["far", "baz"]
     conf_set = [1, 2, 3]
     conf_tuple = tuple([(path / "tuple_1"), (path / "tuple_2")])
-    conf_date_time = datetime.datetime(2000, 1, 1, 10, 30)
+    conf_date_time = dt.datetime(2000, 1, 1, 10, 30)
     conf_opt = 4
     return ConfigTestClass(
         dictionary=conf_dict,
@@ -89,7 +89,7 @@ def fixture_basic(path: Path) -> ConfigTestClass:
     )
 
 
-class DummyDatetime(datetime.datetime):
+class DummyDatetime(dt.datetime):
     """Dummy sub-class to return constant value for now."""
 
     @classmethod
@@ -101,7 +101,7 @@ class DummyDatetime(datetime.datetime):
 @pytest.fixture(name="datetime_now")
 def fixture_monkeypatch_datetime_now(monkeypatch: pytest.MonkeyPatch) -> DummyDatetime:
     """Monkeypatch datetime.datetime to return a constant value for now method."""
-    monkeypatch.setattr(datetime, "datetime", DummyDatetime)
+    monkeypatch.setattr(dt, "datetime", DummyDatetime)
     return DummyDatetime.now()
 
 
@@ -119,7 +119,7 @@ class TestCreateConfig:
             ("list", list),
             ("set", set),
             ("tuple", tuple),
-            ("date_time", datetime.datetime),
+            ("date_time", dt.datetime),
             ("default", bool),
             ("option", int),
         ],
@@ -309,7 +309,7 @@ class TestConfigComments:
         self,
         tmp_path: pathlib.Path,
         basic: ConfigTestClass,
-        datetime_now: datetime.datetime,
+        datetime_now: dt.datetime,
     ) -> None:
         """Test the automatic datetime comment."""
         path = tmp_path / "test_datetime_comment.yml"

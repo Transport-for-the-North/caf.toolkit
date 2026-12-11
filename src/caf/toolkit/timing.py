@@ -1,7 +1,7 @@
 """Common utility functions for handling date and times."""
 
 # Built-Ins
-import datetime
+import datetime as dt
 import math
 import time
 from typing import Literal
@@ -66,10 +66,10 @@ def get_datetime(
 
     # Get the correct format - assumes time ends in microseconds
     if precision == "microsecond":
-        return datetime.datetime.now().strftime(time_format)
+        return dt.datetime.now().strftime(time_format)
 
     if precision == "millisecond":
-        return datetime.datetime.now().strftime(time_format)[:-3]
+        return dt.datetime.now().strftime(time_format)[:-3]
 
     raise ValueError(
         "%s seems to be a valid precision - but I don't know "
