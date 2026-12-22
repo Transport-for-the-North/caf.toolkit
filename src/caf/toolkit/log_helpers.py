@@ -655,7 +655,7 @@ class LogHelper:
         exc_tb: TracebackType | None,
     ) -> None:
         """Write any error to the logger and closes the file."""
-        sys_exit = isinstance(exc, SystemExit) and exc.code == 0
+        sys_exit = _zero_exit_code(exc)
         exception = exc_type is not None or exc is not None or exc_tb is not None
         if sys_exit or not exception:
             self.logger.info("Program completed without any critical errors")
@@ -684,6 +684,15 @@ class LogHelper:
             loggers.append(self._warning_logger)
         return tuple(loggers)
 
+
+def _zero_exit_code(exc: BaseException) -> bool:
+    """Check if exception has a zero exit code.
+
+    Checks "code" or "exit_code" attributes, if
+    they exist.
+    """
+    attributes = ("code", "exit_code")
+    return any(getattr(exc, attr, 1) == 0 for attr in attributes)
 
 class TemporaryLogFile:
     """Add temporary log file to a logger.
