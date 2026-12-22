@@ -52,12 +52,12 @@ def cast_to_common_type(
     # integers to strings.
     return_items = list()
     for itm in items_to_cast:
-        if itm.dtype == "object":
+        if itm.dtype == "object" or pd.api.types.is_string_dtype(itm.dtype):
             return_items.append(pd.to_numeric(itm))
         else:
             return_items.append(itm)
 
-    common_dtype = np.result_type(*return_items)
+    common_dtype = np.result_type(*[np.asarray(x) for x in return_items])
     return [x.astype(common_dtype) for x in return_items]
 
 
